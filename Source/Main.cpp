@@ -268,7 +268,7 @@ private:
         if (!vst3) { status.setText("VST3 FORMAT NOT AVAILABLE",juce::dontSendNotification); return; }
         juce::FileSearchPath paths;
         paths.add(juce::File::getSpecialLocation(juce::File::globalApplicationsDirectory).getChildFile("Common Files/VST3"));
-        paths.add(juce::File::getSpecialLocation(juce::File::userLocalDataDirectory).getChildFile("Programs/Common/VST3"));
+        paths.add(juce::File::getSpecialLocation(juce::File::userHomeDirectory).getChildFile("AppData/Local/Programs/Common/VST3"));
         juce::File deadMansPedal = juce::File::getSpecialLocation(juce::File::tempDirectory).getChildFile("GoldenStreamPluginScan.txt");
         juce::PluginDirectoryScanner scanner(knownPlugins, *vst3, paths, true, deadMansPedal);
         juce::String name;
