@@ -159,10 +159,10 @@ public:
     }
 
 private:
-    static constexpr auto bg = juce::Colour(0xff090b0d);
-    static constexpr auto panel = juce::Colour(0xff171b1f);
-    static constexpr auto panel2 = juce::Colour(0xff252b30);
-    static constexpr auto lime = juce::Colour(0xffffc84a);
+    inline static const juce::Colour bg = juce::Colour(0xff090b0d);
+    inline static const juce::Colour panel = juce::Colour(0xff171b1f);
+    inline static const juce::Colour panel2 = juce::Colour(0xff252b30);
+    inline static const juce::Colour lime = juce::Colour(0xffffc84a);
     juce::AudioPluginFormatManager formatManager;
     juce::KnownPluginList knownPlugins;
     juce::AudioBuffer<float> scratch;
