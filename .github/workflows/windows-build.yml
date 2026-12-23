@@ -1,0 +1,49 @@
+name: Windows 11 build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Configure GoldenStream
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+
+      - name: Build Release
+        run: cmake --build build --config Release --parallel
+
+      - name: Verify and stage executable
+        shell: pwsh
+        run: |
+          $exe = "build/GoldenStream_artefacts/Release/GoldenStream.exe"
+          if (!(Test-Path $exe)) { throw "Build did not produce $exe" }
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item $exe dist/GoldenStream.exe -Force
+          Copy-Item README.md dist/README.txt -Force
+          Compress-Archive -Path dist/GoldenStream.exe,dist/README.txt -DestinationPath GoldenStream-Windows-x64.zip -Force
+
+      - name: Upload Windows executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: GoldenStream-Windows-x64
+          path: dist/GoldenStream.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload portable ZIP package
+        uses: actions/upload-artifact@v4
+        with:
+          name: GoldenStream-Windows-x64-package
+          path: GoldenStream-Windows-x64.zip
+          if-no-files-found: error
+          retention-days: 14
